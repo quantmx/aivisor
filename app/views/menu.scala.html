@@ -1,0 +1,33 @@
+@(mrights: Int = 999)
+
+<div class="menu f14">
+  <nav>
+    <ul>
+      @if(mrights < 600){
+        <li><a href="/exit">exit</a></li>
+        }
+        @if(mrights < 500){
+          <li><a href="/exit">exit</a></li>
+          }
+          @if(mrights < 100){
+            <li><a href="/exit">exit</a></li>
+            }
+            @if(mrights < 100){
+              <li><a href="/exit">exit</a></li>
+              }
+              @if(mrights < 300){
+                <li><a href="/exit">exit</a></li>
+                }
+                @if(mrights < 1000){
+                  <li><a href="/stop">STOP</a></li>
+                  <li><a href="/project">Projects</a></li>
+                  }
+                  <li><a href="/passwd">Password</a></li>
+                  <li><a href="/signout">Sign Out</a></li>
+                  <li style="margin-left: auto;">
+                    <input type="number" id="paginationGap" name="paginationGap" value="20" size="3" min="1" max="999" onchange='document.cookie="paginationGap="+this.value+"; path=/"'/>
+                  </li>
+    </ul>
+  </nav>
+</div>
+<script>document.getElementById("paginationGap").setAttribute("value", document.cookie.split(";").filter(i => i.includes("paginationGap="))[0].split("=")[1])</script>

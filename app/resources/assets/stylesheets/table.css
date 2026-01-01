@@ -1,0 +1,66 @@
+table tbody tr td {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+
+}
+
+table tbody tr td a {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+table tbody tr td a,select,input,button {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+a {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+.table th.minimal-width {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.table tbody td.nowrap {
+  white-space: nowrap;
+}
+.menu {
+  font-size: inherit;
+  background-color: #f0f0f0;
+  border: 1px solid #a0a0a0;
+  padding: 5px;
+  box-shadow: 3px 3px 5px #888888;
+}
+.menu ul {
+  font-size: inherit;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+.menu li {
+  font-size: inherit;
+  padding: 5px 10px;
+  background-color: #f0f0f0;
+  border-right: 1px solid #a0a0a0;
+}
+.menu li:last-child {
+  font-size: inherit;
+  border-right: none;
+}
+.menu li:hover {
+  font-size: inherit;
+  background-color: #c0c0c0;
+}
+.menu a {
+  font-size: inherit;
+  text-decoration: none;
+  color: #000;
+}
+.menu a:hover {
+  font-size: inherit;
+  text-decoration: underline;
+}

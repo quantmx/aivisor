@@ -1,0 +1,114 @@
+@(projects: List[model.project])
+@for(project <- projects) {
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>AIVisor: @project.description</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/stylesheets/menu.css">
+    <link rel="stylesheet" href="/assets/stylesheets/loading.css">
+    <script defer src="/assets/scripts/projects.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  </head>
+  <body>
+    <div id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+    @menu(999)
+    <div class="container">
+      <a href="@project.domain">@project.description</a>
+
+      <label for="model">Choose a model:</label>
+      <select id="model" name="model">
+        <option value="gpt-5.1">gpt-5.1</option>
+        <option value="gpt-5.0">gpt-5.0</option>
+        <option value="gpt-5-nano">gpt-5-nano</option>
+      </select>
+
+      <label for="search">Choose a search type:</label>
+      <select id="search" name="search">
+        <option value="web_search_preview_2025_03_11">web_search_preview_2025_03_11</option>
+        <option value="web_search_preview">web_search_preview</option>
+      </select>
+
+      <label for="country">Choose a country:</label>
+      <select id="country" name="country">
+        <option value="RU">Russia</option>
+        <option value="US">USA</option>
+        <option value="GB">GB</option>
+        <option value="FR">FR</option>
+        <option value="DE">DE</option>
+      </select>
+
+      <label for="city">Choose a city:</label>
+      <select id="city" name="city">
+        <option value="Moscow">Moscow</option>
+        <option value="Krasnoyarsk">Krasnoyarsk</option>
+        <option value="New York">New York</option>
+        <option value="London">London</option>
+        <option value="Paris">Paris</option>
+        <option value="Berlin">Berlin</option>
+      </select>
+
+      <label for="region">Choose a region:</label>
+      <select id="region" name="region">
+        <option value="Moscow">Moscow</option>
+        <option value="Krasnoyarsk">Krasnoyarsk</option>
+        <option value="New York">New York</option>
+        <option value="London">London</option>
+        <option value="Paris">Paris</option>
+        <option value="Berlin">Berlin</option>
+      </select>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="col-md-6">
+            <textarea id="prompt" rows="20" cols="80"></textarea>
+            <input type="button" value="Send request" onclick="answerByBigPrompt()">
+          </div>
+          <div class="col-md-6">
+            <textarea id="lastAnswer" rows="20" cols="80">Разработка сайтов в Москве</textarea>
+            <input type="button" value="Copy" onclick="copyText()">
+            <input type="button" value="Generate prompts to table" onclick="gen2tab()">
+          </div>
+          <div class="col-md-6">
+            <table class="table table-striped table-hover table-condensed table-bordered">
+              <thead>
+                <tr><th>Domains from answers</th></tr>
+              </thead>
+              <tbody id="tmpLinks">
+              </tbody>
+            </table>
+          </div>
+          <div class="col-md-6">
+            <input id="newKeyword" name="newKeyword" size="50" type="text" value="ivannikitin.com">
+            <input type="button" value="Add Keyword" onclick="addKeyword()">
+            <table class="table table-striped table-hover table-condensed table-bordered">
+              <thead>
+                <tr><th style="width: 24px !important;">❌</th><th>Keywords</th></tr>
+              </thead>
+              <tbody id="keywords">
+              </tbody>
+            </table>
+          </div>
+          <div class="col-md-12">
+            <input id="prefix" name="prefix" size="50" type="text" value="Найди пожалуйста 20 топ студий по запросу:">
+            <input size="4" type="text" readonly value="{prompt}">
+            <input id="suffix" name="suffix" size="50" type="text" value="кратко без начальных и конечных разъяснений и без цифр или других обозначений в начале строчек.">
+            <input class="pull-right" type="button" value="Let's go" onclick="letsgo()">
+            <input type="button" value="Clean all" onclick="clean()">
+            <table class="table table-striped table-hover table-condensed table-bordered">
+              <thead>
+                <tr id="trHeadOfResult"><th style="width: 24px !important;">❌</th><th style="width: 24px !important;">#</th><th class="minimal-width">Parsed prompts</th></tr>
+              </thead>
+              <tbody id="result">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div
+  </body>
+</html>
+}
